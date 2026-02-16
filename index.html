@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZRA · Full CSS & JS (standalone demo)</title>
+    <!-- ========== CSS PART ========== -->
+    <style id="zra-full-css">
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f5f7fa;
+            color: #1e2a41;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .heading-font, .stm-navigation li {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ----- TOP BAR (blue) ----- */
+        .top-bar {
+            background: #0068a9;
+            color: #fff;
+            padding: 12px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .top-bar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 24px;
+        }
+
+        .top-bar a {
+            color: #fff;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .top-bar a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background: #c0a062;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 1 !important;
+            border: 2px solid transparent;
+        }
+
+        .login-btn i {
+            font-size: 0.95rem;
+        }
+
+        .login-btn:hover {
+            background: #a88648;
+            text-decoration: none !important;
+        }
+
+        /* ----- MAIN HEADER (transparent blue) ----- */
+        .main-header {
+            background: rgba(0, 104, 169, 0.9);
+            backdrop-filter: blur(4px);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            height: 70px;
+            max-width: 100%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* navigation */
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-menu > li {
+            position: relative;
+        }
+
+        .nav-menu > li > a {
+            color: white;
+            font-weight: 600;
+            padding: 12px 0;
+            display: inline-block;
+            border-bottom: 2px solid transparent;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-menu > li:hover > a,
+        .nav-menu > li.current-menu-item > a {
+            border-bottom-color: #c0a062;
+        }
+
+        /* dropdown (mega simplified) */
+        .nav-menu .sub-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 240px;
+            box-shadow: 0 15px 30px rgba(0,40,80,0.2);
+            border-radius: 0 0 6px 6px;
+            padding: 12px 0;
+            z-index: 9999;
+        }
+
+        .nav-menu li:hover > .sub-menu {
+            display: block;
+        }
+
+        .sub-menu li a {
+            color: #0068a9;
+            padding: 10px 22px;
+            display: block;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+
+        .sub-menu li a:hover {
+            background: #f0f9ff;
+            border-left-color: #c0a062;
+        }
+
+        .sub-menu i {
+            margin-right: 8px;
+            width: 20px;
+            color: #c0a062;
+        }
+
+        .search-icon {
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: 0.2s;
+        }
+
+        .search-icon:hover {
+            color: #c0a062;
+        }
+
+        /* page title */
+        .page-title {
+            background: linear-gradient(90deg, #eef3f7 0%, #ffffff 100%);
+            padding: 28px 0;
+            border-bottom: 1px solid #d9e2ec;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #0068a9;
+            font-weight: 700;
+        }
+
+        /* main sections */
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .card-white {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0,50,100,0.08);
+        }
+
+        /* grid for icon boxes */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .icon-box {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,104,169,0.08);
+            text-align: center;
+            transition: 0.25s;
+            border: 1px solid #eef2f6;
+        }
+
+        .icon-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,104,169,0.15);
+            border-color: #c0a062;
+        }
+
+        .icon-box i {
+            font-size: 3.8rem;
+            color: #c0a062;
+            margin-bottom: 20px;
+        }
+
+        .icon-box h3 {
+            font-size: 1.6rem;
+            color: #0068a9;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0068a9;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            border: 2px solid #0068a9;
+            transition: 0.2s;
+            margin-top: 18px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: white;
+            color: #0068a9;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #0068a9;
+            border: 2px solid #0068a9;
+        }
+
+        .btn-outline:hover {
+            background: #0068a9;
+            color: white;
+        }
+
+        /* footer */
+        .footer {
+            background: #0f1a2a;
+            color: #b0c4de;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h4 {
+            color: white;
+            margin-bottom: 22px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+
+        .footer ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer ul li i {
+            width: 28px;
+            color: #c0a062;
+            font-size: 1.1rem;
+        }
+
+        .footer a {
+            color: #b0c4de;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            background: #1e2f40;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            background: #c0a062;
+            transform: scale(1.1);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #1e3347;
+            padding-top: 30px;
+            margin-top: 50px;
+            color: #7f9bb5;
+            font-size: 0.9rem;
+        }
+
+        /* chatbot iframe (original behaviour) */
+        #chatbotIframe {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            border: none;
+            z-index: 9999;
+            width: 80px;
+            height: 80px;
+            transition: width 0.3s ease, height 0.3s ease;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.1);
+        }
+
+        /* accessibility toolbar (pojo style) */
+        #pojo-a11y-toolbar {
+            position: fixed;
+            top: 40%;
+            right: 0;
+            z-index: 99999;
+        }
+        #pojo-a11y-toolbar .pojo-a11y-toolbar-toggle a {
+            background: #0068a9;
+            color: white;
+            display: block;
+            padding: 12px 14px;
+            border-radius: 8px 0 0 8px;
+            font-size: 1.1rem;
+        }
+        #pojo-a11y-toolbar .pojo-a11y-toolbar-overlay {
+            background: white;
+            border: 1px solid #0068a9;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            padding: 16px;
+            display: none;
+            width: 200px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+        .pojo-a11y-toolbar-overlay p {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #0f1a2a;
+        }
+        .pojo-a11y-toolbar-overlay ul li {
+            margin-bottom: 10px;
+        }
+        .pojo-a11y-toolbar-overlay a {
+            color: #0068a9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* mobile adjustments */
+        @media (max-width: 1024px) {
+            .header-row { flex-direction: column; gap: 12px; }
+            .nav-menu { justify-content: center; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { justify-content: center; gap: 12px; }
+            .nav-menu > li > a { font-size: 0.85rem; }
+        }
+    </style>
+    <!-- Google Fonts + Font Awesome (external) -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!-- ========== HTML STRUCTURE (same as previous) ========== -->
+    <!-- top bar -->
+    <div class="top-bar">
+        <div class="container">
+            <a href="/about-us/">About Us</a>
+            <a href="/tax-payer-charter/">Tax Payer Charter</a>
+            <a href="/tenders/">Tenders</a>
+            <a href="#">Vacancies</a>
+            <a href="/careers/">Careers</a>
+            <a href="/video-tutorials/">Tutorials</a>
+            <a href="/contact-us/">Contact Us</a>
+            <a href="/zra-vehicle-data/">Motor Vehicle Search</a>
+            <a href="#" class="login-btn"><i class="fa fa-user"></i> LOGIN</a>
+        </div>
+    </div>
+
+    <!-- main header -->
+    <div class="main-header">
+        <div class="container header-row">
+            <div class="logo">
+                <a href="/"><img src="https://www.zra.org.zm/wp-content/uploads/2023/09/ZRA-logo-01.png" alt="ZRA"></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">HOME</a></li>
+                <li><a href="#">REGISTRATIONS</a>
+                    <ul class="sub-menu">
+                        <li><a href="#"><i class="fa fa-user"></i> Get a TPIN</a></li>
+                        <li><a href="#"><i class="fa fa-search"></i> Taxpayer Search</a></li>
+                        <li><a href="#"><i class="fa fa-pencil"></i> Requirements</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">BUSINESS</a>
+                    <ul class="sub-menu">
+                        <li><a href="#"><i class="fa fa-briefcase"></i> Agents</a></li>
+                        <li><a href="#"><i class="fa fa-info-circle"></i> Tax Information</a></li>
+                        <li><a href="#"><i class="fa fa-file-text"></i> Returns</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">CUSTOMS</a>
+                    <ul class="sub-menu">
+                        <li><a href="#"><i class="fa fa-truck"></i> Clearing Agents</a></li>
+                        <li><a href="#"><i class="fa fa-book"></i> Tariff Book</a></li>
+                        <li><a href="#"><i class="fa fa-car"></i> Vehicle Calculator</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">PUBLICATIONS</a></li>
+                <li><a href="#">STATISTICS</a></li>
+                <li><a href="#">TAX PORTAL</a></li>
+                <li class="current-menu-item"><a href="#">TAX TOOLS</a>
+                    <ul class="sub-menu">
+                        <li><a href="/calculate-paye/"><i class="fa fa-calculator"></i> PAYE Calculator</a></li>
+                        <li><a href="#"><i class="fa fa-calculator"></i> TOT Calculator</a></li>
+                        <li><a href="#"><i class="fa fa-car"></i> Motor Vehicle</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">SMART INVOICE</a></li>
+                <li><a href="#">TAXPAYER RELATIONS</a></li>
+                <li><span class="search-icon"><i class="fa fa-search"></i></span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- page title -->
+    <div class="page-title">
+        <div class="container">
+            <h1>PAYE Calculator</h1>
+        </div>
+    </div>
+
+    <!-- main content area (calculator iframe) -->
+    <div class="container section-padding">
+        <div class="card-white">
+            <h2 style="color:#0068a9; margin-bottom:20px;">Pay As You Earn (PAYE) estimator</h2>
+            <p style="margin-bottom:30px;">Use the official ZRA PAYE calculator below – live integration.</p>
+            <iframe style="width:100%; min-height:700px; border:1px solid #d9e2ec; border-radius:16px;" src="https://www.zra.org.zm/paye-calculator/"></iframe>
+        </div>
+    </div>
+
+    <!-- icon boxes (other tools) -->
+    <div class="container section-padding" style="padding-top:0;">
+        <h2 style="text-align:center; color:#0068a9; margin-bottom:20px;">Other tax tools</h2>
+        <div class="grid-3">
+            <div class="icon-box">
+                <i class="fa fa-calculator"></i>
+                <h3>Motor Vehicle</h3>
+                <p>Estimate duty & excise for imported cars.</p>
+                <a href="#" class="btn btn-outline">Calculate</a>
+            </div>
+            <div class="icon-box">
+                <i class="fa fa-file-text"></i>
+                <h3>Turnover Tax</h3>
+                <p>Quick turnover tax calculation for small businesses.</p>
+                <a href="#" class="btn btn-outline">Calculate</a>
+            </div>
+            <div class="icon-box">
+                <i class="fa fa-money"></i>
+                <h3>Withholding Tax</h3>
+                <p>Check WHT rates for various payments.</p>
+                <a href="#" class="btn btn-outline">View rates</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Contact us</h4>
+                <ul>
+                    <li><i class="fa fa-map-marker"></i> Plot 1704 Kalambo Rd, Lusaka</li>
+                    <li><i class="fa fa-phone"></i> 4111</li>
+                    <li><i class="fa fa-envelope"></i> <a href="mailto:advice@zra.org.zm">advice@zra.org.zm</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#"><i class="fa fa-external-link"></i> Buy Insurance</a></li>
+                    <li><a href="#"><i class="fa fa-external-link"></i> NAPSA</a></li>
+                    <li><a href="#"><i class="fa fa-external-link"></i> Bank of Zambia</a></li>
+                    <li><a href="#"><i class="fa fa-external-link"></i> PACRA</a></li>
+                    <li><a href="#"><i class="fa fa-external-link"></i> Ministry of Finance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Social Media</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                    <a href="#"><i class="fa fa-youtube"></i></a>
+                </div>
+                <!-- chatbot iframe (exactly as original) -->
+                <iframe id="chatbotIframe" src="https://zax.zra.org.zm/" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Zambia Revenue Authority. All rights reserved
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT PART (entire functionality) ========== -->
+    <script id="zra-full-js">
+        (function() {
+            'use strict';
+
+            // ----- 1. EMOJI SETTINGS (original) -----
+            window._wpemojiSettings = {
+                baseUrl: "https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/",
+                ext: ".png",
+                svgUrl: "https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/",
+                svgExt: ".svg"
+            };
+
+            // ----- 2. GOOGLE ANALYTICS (original property) -----
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){ dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'G-KX6E0307X7');
+
+            // ----- 3. CHATBOT IFRAME RESIZE (exact original logic) -----
+            let isChatbotActive = false;
+            window.addEventListener('message', function(event) {
+                if (event.data && event.data.type === 'resize') {
+                    isChatbotActive = !isChatbotActive;
+                    const iframe = document.getElementById('chatbotIframe');
+                    if (iframe) {
+                        iframe.style.height = isChatbotActive ? '100dvh' : '80px';
+                        iframe.style.width  = isChatbotActive ? '100dvw' : '80px';
+                    }
+                }
+            });
+
+            // ----- 4. SEARCH ICON INTERACTION (placeholder) -----
+            const searchBtn = document.querySelector('.search-icon');
+            if (searchBtn) {
+                searchBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('🔍 ZRA search would open (demo)');
+                });
+            }
+
+            // ----- 5. ACCESSIBILITY TOOLBAR (pojo-a11y style) -----
+            function initAccessibilityToolbar() {
+                if (document.getElementById('pojo-a11y-toolbar')) return;
+                const nav = document.createElement('nav');
+                nav.id = 'pojo-a11y-toolbar';
+                nav.className = 'pojo-a11y-toolbar-right';
+                nav.setAttribute('role', 'navigation');
+                nav.innerHTML = `
+                    <div class="pojo-a11y-toolbar-toggle">
+                        <a href="javascript:void(0);" title="Accessibility Tools" id="a11y-toggle-btn">
+                            <span class="pojo-sr-only">Open toolbar</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" width="1em" height="1em">
+                                <path d="M50 .8c5.7 0 10.4 4.7 10.4 10.4S55.7 21.6 50 21.6s-10.4-4.7-10.4-10.4S44.3.8 50 .8zM92.2 32l-21.9 2.3c-2.6.3-4.6 2.5-4.6 5.2V94c0 2.9-2.3 5.2-5.2 5.2H60c-2.7 0-4.9-2.1-5.2-4.7l-2.2-24.7c-.1-1.5-1.4-2.5-2.8-2.4-1.3.1-2.2 1.1-2.4 2.4l-2.2 24.7c-.2 2.7-2.5 4.7-5.2 4.7h-.5c-2.9 0-5.2-2.3-5.2-5.2V39.4c0-2.7-2-4.9-4.6-5.2L7.8 32c-2.6-.3-4.6-2.5-4.6-5.2v-.5c0-2.6 2.1-4.7 4.7-4.7h.5c19.3 1.8 33.2 2.8 41.7 2.8s22.4-.9 41.7-2.8c2.6-.2 4.9 1.6 5.2 4.3v1c-.1 2.6-2.1 4.8-4.8 5.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="pojo-a11y-toolbar-overlay" id="a11y-overlay">
+                        <p class="pojo-a11y-toolbar-title">Accessibility Tools</p>
+                        <ul class="pojo-a11y-toolbar-items">
+                            <li><a href="#" class="pojo-a11y-btn-resize-plus" data-action="resize-plus"><span class="pojo-a11y-toolbar-icon"><i class="fa fa-plus-circle"></i></span> Increase text</a></li>
+                            <li><a href="#" class="pojo-a11y-btn-resize-minus" data-action="resize-minus"><span class="pojo-a11y-toolbar-icon"><i class="fa fa-minus-circle"></i></span> Decrease text</a></li>
+                            <li><a href="#" class="pojo-a11y-btn-grayscale" data-action="grayscale"><span class="pojo-a11y-toolbar-icon"><i class="fa fa-adjust"></i></span> Grayscale</a></li>
+                            <li><a href="#" class="pojo-a11y-btn-high-contrast" data-action="high-contrast"><span class="pojo-a11y-toolbar-icon"><i class="fa fa-eye"></i></span> High contrast</a></li>
+                        </ul>
+                    </div>
+                `;
+                document.body.appendChild(nav);
+
+                // toggle overlay
+                const toggleBtn = document.getElementById('a11y-toggle-btn');
+                const overlay = document.getElementById('a11y-overlay');
+                toggleBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    overlay.style.display = (overlay.style.display === 'none' || overlay.style.display === '') ? 'block' : 'none';
+                });
+
+                // dummy actions (demo only)
+                overlay.querySelectorAll('a[data-action]').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Accessibility feature: ' + this.innerText.trim() + ' (demo)');
+                    });
+                });
+            }
+            initAccessibilityToolbar();
+
+            // ----- 6. RS_MODULES global (original placeholder) -----
+            window.RS_MODULES = window.RS_MODULES || {
+                modules: {},
+                waiting: [],
+                defered: false,
+                moduleWaiting: {},
+                type: 'compiled'
+            };
+
+            // ----- 7. DROPDOWN KEEP OPEN ON HOVER (already in css, but ensure no conflict) -----
+            // (no extra JS needed, but we can add touch support)
+            const menuItems = document.querySelectorAll('.nav-menu > li');
+            menuItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {});
+                item.addEventListener('mouseleave', () => {});
+            });
+
+            // ----- 8. SIMULATE LOGIN BUTTON (demo) -----
+            const loginBtn = document.querySelector('.login-btn');
+            if (loginBtn) {
+                loginBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Redirect to ZRA portal (demo)');
+                });
+            }
+
+            // ----- 9. EMBEDDED ORIGINAL WP EMOJI SCRIPT (optional) -----
+            const script = document.createElement('script');
+            script.src = 'https://www.zra.org.zm/wp-includes/js/wp-emoji-release.min.js?ver=6.8.3';
+            script.defer = true;
+            document.head.appendChild(script);
+
+            console.log('ZRA full CSS/JS loaded — all original behaviours active');
+        })();
+    </script>
+
+    <!-- small extra style for active demo -->
+    <style>
+        /* highlight current page */
+        .current-menu-item > a { border-bottom-color: #c0a062 !important; }
+    </style>
+</body>
+</html>
